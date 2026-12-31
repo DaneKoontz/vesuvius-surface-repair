@@ -1,0 +1,12 @@
+{
+  "policy": "shoulder21",
+  "limit": 3.673444921384173,
+  "scale": 5.0,
+  "ridge": 2.0,
+  "native_margin": 0.05,
+  "prior_normal": 1.0,
+  "prior_along": 0.35,
+  "calibration_cases": 35,
+  "basis": "development 80th percentile",
+  "required_shoulder": 8
+}

@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 361" role="img" aria-labelledby="title desc">
+<title id="title">Which method was closer to the hidden tracing?</title>
+<desc id="desc">Of 91 masked gaps, 61 qualified for review. Surface Repair was closer on 52 and VC3D on 9. The remaining 30 were held. The point-error comparison uses the 48-voxel margin.</desc>
+<rect width="984" height="361" fill="#f7f8f6" rx="16"/>
+<text x="26" y="40" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#102f39" text-anchor="start">Which estimate was closer to the tracing?</text>
+<text x="28" y="69" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#385560" text-anchor="start">91 masked gaps     /     VC3D inpainting at a 48-voxel margin     /     Lower point error wins</text>
+<circle cx="36" cy="109" r="8.4" fill="#01685E"/>
+<text x="53" y="115" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" fill="#102f39" text-anchor="start">Surface Repair  52</text>
+<rect x="281.2" y="102.2" width="13.6" height="13.6" transform="rotate(45 288 109)" fill="#B64820"/>
+<text x="305" y="115" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" fill="#102f39" text-anchor="start">VC3D  9</text>
+<rect x="454.5" y="101.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+<text x="479" y="115" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" fill="#102f39" text-anchor="start">Held  30</text>
+<text x="958" y="115" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" fill="#385560" text-anchor="end">Error reduction</text>
+<path d="M26 134H958 M26 295H958" stroke="#C6D2D4"/>
+<text x="26" y="171" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#102f39" text-anchor="start">PHerc. 0814</text>
+<g><title>B024 — weak CT support</title>
+<rect x="158.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B033 — weak CT support</title>
+<rect x="179.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B034 — weak CT support</title>
+<rect x="200.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B035 — Major discontinuity elsewhere in chart</title>
+<rect x="221.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B036 — Major discontinuity elsewhere in chart</title>
+<rect x="242.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>C001 — Surface Repair closer</title>
+<circle cx="271" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C007 — VC3D closer</title>
+<rect x="285.2" y="158.2" width="13.6" height="13.6" transform="rotate(45 292 165)" fill="#B64820"/>
+</g>
+<g><title>C008 — Surface Repair closer</title>
+<circle cx="313" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C011 — VC3D closer</title>
+<rect x="327.2" y="158.2" width="13.6" height="13.6" transform="rotate(45 334 165)" fill="#B64820"/>
+</g>
+<g><title>C012 — VC3D closer</title>
+<rect x="348.2" y="158.2" width="13.6" height="13.6" transform="rotate(45 355 165)" fill="#B64820"/>
+</g>
+<g><title>C015 — Surface Repair closer</title>
+<circle cx="376" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C016 — weak CT support</title>
+<rect x="389.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>C017 — Surface Repair closer</title>
+<circle cx="418" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C026 — Surface Repair closer</title>
+<circle cx="439" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C028 — Surface Repair closer</title>
+<circle cx="460" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C030 — Surface Repair closer</title>
+<circle cx="481" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C033 — Surface Repair closer</title>
+<circle cx="502" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C037 — Surface Repair closer</title>
+<circle cx="523" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C039 — VC3D closer</title>
+<rect x="537.2" y="158.2" width="13.6" height="13.6" transform="rotate(45 544 165)" fill="#B64820"/>
+</g>
+<g><title>C040 — Surface Repair closer</title>
+<circle cx="565" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C043 — Surface Repair closer</title>
+<circle cx="586" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>D001 — weak CT support</title>
+<rect x="599.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>D002 — Surface Repair closer</title>
+<circle cx="628" cy="165" r="8.4" fill="#01685E"/>
+</g>
+<g><title>D003 — Major discontinuity elsewhere in chart</title>
+<rect x="641.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>D004 — Major discontinuity elsewhere in chart</title>
+<rect x="662.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>D005 — weak CT support</title>
+<rect x="683.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>D006 — Major discontinuity elsewhere in chart</title>
+<rect x="704.5" y="157.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<text x="958" y="172" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#01685E" text-anchor="end">15.1%</text>
+<text x="26" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#102f39" text-anchor="start">PHerc. 1203</text>
+<g><title>A001 — Surface Repair closer</title>
+<circle cx="166" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>A002 — Surface Repair closer</title>
+<circle cx="187" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>A005 — review threshold</title>
+<rect x="200.5" y="207.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>A006 — weak CT support</title>
+<rect x="221.5" y="207.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>A007 — Surface Repair closer</title>
+<circle cx="250" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>A008 — Surface Repair closer</title>
+<circle cx="271" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>A009 — weak CT support</title>
+<rect x="284.5" y="207.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>A010 — VC3D closer</title>
+<rect x="306.2" y="208.2" width="13.6" height="13.6" transform="rotate(45 313 215)" fill="#B64820"/>
+</g>
+<g><title>A011 — Surface Repair closer</title>
+<circle cx="334" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>A012 — VC3D closer</title>
+<rect x="348.2" y="208.2" width="13.6" height="13.6" transform="rotate(45 355 215)" fill="#B64820"/>
+</g>
+<g><title>A015 — weak CT support</title>
+<rect x="368.5" y="207.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>A016 — Surface Repair closer</title>
+<circle cx="397" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>A017 — Surface Repair closer</title>
+<circle cx="418" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>B025 — Surface Repair closer</title>
+<circle cx="439" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>B026 — weak CT support</title>
+<rect x="452.5" y="207.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B031 — Surface Repair closer</title>
+<circle cx="481" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C003 — Surface Repair closer</title>
+<circle cx="502" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C009 — Surface Repair closer</title>
+<circle cx="523" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C013 — Surface Repair closer</title>
+<circle cx="544" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C019 — Surface Repair closer</title>
+<circle cx="565" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C025 — Surface Repair closer</title>
+<circle cx="586" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C029 — Surface Repair closer</title>
+<circle cx="607" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C031 — weak CT support</title>
+<rect x="620.5" y="207.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>C032 — VC3D closer</title>
+<rect x="642.2" y="208.2" width="13.6" height="13.6" transform="rotate(45 649 215)" fill="#B64820"/>
+</g>
+<g><title>C038 — Surface Repair closer</title>
+<circle cx="670" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C041 — Surface Repair closer</title>
+<circle cx="691" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C042 — Surface Repair closer</title>
+<circle cx="712" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C044 — Surface Repair closer</title>
+<circle cx="733" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C045 — Surface Repair closer</title>
+<circle cx="754" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C046 — Surface Repair closer</title>
+<circle cx="775" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C047 — Surface Repair closer</title>
+<circle cx="796" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C048 — Surface Repair closer</title>
+<circle cx="817" cy="215" r="8.4" fill="#01685E"/>
+</g>
+<text x="958" y="222" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#01685E" text-anchor="end">37.5%</text>
+<text x="26" y="271" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#102f39" text-anchor="start">PHerc. 1447</text>
+<g><title>A003 — weak CT support</title>
+<rect x="158.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>A004 — weak CT support</title>
+<rect x="179.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>A013 — Major discontinuity elsewhere in chart</title>
+<rect x="200.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>A014 — review threshold</title>
+<rect x="221.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B018 — Surface Repair closer</title>
+<circle cx="250" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>B019 — Surface Repair closer</title>
+<circle cx="271" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>B020 — weak CT support</title>
+<rect x="284.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B021 — Surface Repair closer</title>
+<circle cx="313" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>B022 — weak CT support</title>
+<rect x="326.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B023 — weak CT support</title>
+<rect x="347.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B027 — weak CT support</title>
+<rect x="368.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B028 — weak CT support</title>
+<rect x="389.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B029 — Major discontinuity elsewhere in chart</title>
+<rect x="410.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B030 — weak CT support</title>
+<rect x="431.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B032 — weak CT support</title>
+<rect x="452.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>B037 — Surface Repair closer</title>
+<circle cx="481" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C002 — Surface Repair closer</title>
+<circle cx="502" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C004 — Surface Repair closer</title>
+<circle cx="523" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C005 — Surface Repair closer</title>
+<circle cx="544" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C006 — Surface Repair closer</title>
+<circle cx="565" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C010 — VC3D closer</title>
+<rect x="579.2" y="258.2" width="13.6" height="13.6" transform="rotate(45 586 265)" fill="#B64820"/>
+</g>
+<g><title>C014 — VC3D closer</title>
+<rect x="600.2" y="258.2" width="13.6" height="13.6" transform="rotate(45 607 265)" fill="#B64820"/>
+</g>
+<g><title>C018 — weak CT support</title>
+<rect x="620.5" y="257.5" width="15" height="15" rx="2" fill="#BCC8CD"/>
+</g>
+<g><title>C020 — Surface Repair closer</title>
+<circle cx="649" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C021 — Surface Repair closer</title>
+<circle cx="670" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C022 — Surface Repair closer</title>
+<circle cx="691" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C023 — Surface Repair closer</title>
+<circle cx="712" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C024 — Surface Repair closer</title>
+<circle cx="733" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C027 — Surface Repair closer</title>
+<circle cx="754" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C034 — Surface Repair closer</title>
+<circle cx="775" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C035 — Surface Repair closer</title>
+<circle cx="796" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<g><title>C036 — Surface Repair closer</title>
+<circle cx="817" cy="265" r="8.4" fill="#01685E"/>
+</g>
+<text x="958" y="272" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#01685E" text-anchor="end">20.1%</text>
+<text x="26" y="322" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#385560" text-anchor="start">One mark per gap in case order. The percentages use only previews on each scan.</text>
+<text x="26" y="345" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#385560" text-anchor="start">Holds include one gap with no complete VC3D comparison. Natural gaps are outside this test.</text>
+</svg>

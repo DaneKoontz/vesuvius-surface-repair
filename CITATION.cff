@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the software version used and credit the underlying data providers separately as described in ATTRIBUTION.md."
+type: software
+title: "Vesuvius Surface Repair"
+authors:
+  - family-names: "Koontz"
+    given-names: "Dane"
+license: MIT
+abstract: "A tool for proposing missing surface positions in papyrus tracings from registered CT and M7 fields, with guarded export of separate tifxyz review copies."
+keywords:
+  - Herculaneum
+  - virtual unwrapping
+  - surface completion
+  - tomography
