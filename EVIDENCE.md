@@ -38,11 +38,25 @@ The same 61 previews can also be grouped by source or by size. Each row averages
 
 The 48-voxel VC3D run was closer on A010, A012, C007, C010, C011, C012, C014, C032 and C039. C014 was the largest loss. C019 was the median paired difference. A011 was the largest gain. On C043 the difference was less than 0.005 voxels. The estimator had zero errors above 12 voxels among the 4,712 preview points versus 29 for the reference run. Its highest preview error was 11.984 voxels. A sample maximum offers no guarantee about a new case.
 
-[Replay instructions](REPLAY.md) explain how to reconstruct inputs from their original sources and run Surface Repair and bending. Re-running VC3D would require the external program and original experiment harness. The VC3D values here are recorded distances.
+[Reproduce the comparison](REPLAY.md#run-vc3d-on-the-same-inputs) to check the original 48-voxel run against a separately supplied VC3D executable. By default the replay runs Surface Repair and bending only. The tables here use the archived measurements.
+
+### Reading the paired maps
+
+The [maps](point-comparison.svg) compare errors in grid order on four ATLAS-15k patches. The color at each masked location encodes the Euclidean distance to the original tracing. The colors come from the same six bins for both methods. Values on a bin edge enter the higher bin. Maps show the local grid layout, with cells enlarged in the smallest example. They do not show CT intensity or physical patch size. The sorted values for each map match the distances in [point_errors.csv](point_errors.csv). No reference XYZ positions are included.
+
+For each scan, subtract the Surface Repair mean from the 48-voxel VC3D mean for each preview. Pick the case nearest the scan’s median signed difference, breaking ties by lower case ID. These are C026, C046 and C036. Add the largest loss, C014. The labels round means and differences separately. The four illustrative cases do not define a new score.
+
+### Checks on the comparison software
+
+Both Surface Repair and the pinned Linux VC3D build reproduced their stored prediction digests on 18 selected previews across the three scans. The list includes six native cases and twelve ATLAS cases. It covers all nine VC3D wins and the four map examples. The remaining 43 previews were not rerun in this software check. The test verifies reproducibility on a selection made after scoring. It adds no new validation cases.
+
+```text
+A001 A010 A011 A012 B018 D002 C007 C010 C011 C012 C014 C019 C026 C032 C036 C039 C043 C046
+```
 
 ## Study design
 
-The team fixed the size rule and guards before scoring. It excluded known prior test footprints, required at least 500 native voxels between registered centers within each scan and saved predictions before comparing with the hidden coordinates. The holes reuse observed shapes at different locations. The test was internal. No completely new scan entered it.
+The study fixed the size rule and guards before scoring. It excluded known prior test footprints, required at least 500 native voxels between registered centers within each scan and saved predictions before comparing with the hidden coordinates. The holes reuse observed shapes at different locations. The test was internal. No completely new scan entered it.
 
 Cases beginning with A are chart families with no recorded earlier prediction, control or direct cross-chart test. B represents previously used families. C identifies 48 spatially separate ATLAS patches. D is a supplemental search on 0814. Chart families can share ancestry. The independent-family check below counts only A. See the [source index](gap_sources.csv).
 

@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -13,6 +14,7 @@ from score import load
 
 ROOT = Path(__file__).resolve().parent
 REGISTRY_HASH = "705a840e2d46d6b125aeaedb1f9d649dfc81aba31c5221406a1270abee8963c6"
+COMPARISON_HASH = "1a187ee21e5d65f615c619467560a2ec269e6f9680756412e1a7bff21559b29d"
 DATA_HOST = "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/"
 
 
@@ -79,7 +81,7 @@ def charts(index, shard_dir, tmp):
     return result
 
 
-def check_case(u, t, ref, chart, fields, temp):
+def check_case(u, t, ref, chart, fields, temp, report=None):
     import surface as sf
     np = sf.np
     ct, m7 = fields / "ct", fields / "m7"
@@ -108,6 +110,13 @@ def check_case(u, t, ref, chart, fields, temp):
     bend = np.linalg.norm(bank["bending"][mask] - target, axis=1)
     for error, name in [(err, "estimate"), (bend, "bending")]:
         check(abs(float(error.mean()) - float(ref[name])) < 1e-4, f"{u} {name} error changed")
+    if report is not None:
+        check(state == "preview" and not hold, f"{u} is withheld")
+        # The guide surface may only be restored after the forecast has been checked.
+        guide = sub.astype("f8")
+        guide[mask] = target
+        candidate = bank["candidate" if small else "previous"]
+        report.add(u, ref, fields, temp, guide, mask, bank["bending"], candidate)
     vc = f"{float(ref['vc3d_48']):.4f}" if ref["vc3d_48"] else "unavailable"
     return (f"{u}  {method}  {state}  mean {err.mean():.4f}  bending {bend.mean():.4f}  "
             f"recorded VC3D 48 {vc}")
@@ -116,7 +125,11 @@ def check_case(u, t, ref, chart, fields, temp):
 def main():
     check(__debug__, "Use Python without optimization")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cases", nargs="+", help="Case IDs, or the single word native or all")
+    parser.add_argument("cases", nargs="+", help="IDs, or one of native, all, previews, losses")
+    parser.add_argument("--compare", type=Path, metavar="NEW.html",
+                        help="Render matched surface and CT panels for preview cases only")
+    parser.add_argument("--vc-appimage", type=Path, metavar="VC3D.AppImage",
+                        help="With --compare, verify and run the pinned Linux build instead of bending")
     parser.add_argument("--cache", type=Path, default=Path("validation-data"))
     parser.add_argument("--atlas-dir", type=Path, help="Folder with the original ATLAS-15k Parquet shards")
     parser.add_argument("--fetch", action="store_true", help="Download registered inputs after checking source terms")
@@ -124,13 +137,33 @@ def main():
     args = parser.parse_args()
     check(not (args.fetch and args.plan), "Choose a plan or a run")
     data = registry()
+    check(args.compare is not None or not args.vc_appimage, "--vc-appimage requires --compare NEW.html")
+    expected = {r["case"]: r for r in load("gap_errors.csv")}
     ids = args.cases
+    if ids in (["previews"], ["losses"]):
+        ids = [u for u, row in expected.items() if row["decision"] == "preview" and
+               (args.cases == ["previews"] or float(row["estimate"]) > float(row["vc3d_48"]) + 1e-9)]
     if ids in (["all"], ["native"]):
         ids = [u for u in data["cases"] if args.cases == ["all"] or not u.startswith("C")]
     check(len(set(ids)) == len(ids) and set(ids) <= set(data["cases"]), "Use distinct IDs from gap_errors.csv")
     entries = {u: data["cases"][u] for u in ids}
-    expected = {r["case"]: r for r in load("gap_errors.csv")}
     files = {name for t in entries.values() for name in t["files"]}
+    extras = {u: [] for u in ids}
+    if args.compare:
+        check(args.compare.suffix.lower() == ".html", "Choose a new .html filename")
+        withheld = [u for u in ids if expected[u]["decision"] != "preview"]
+        check(not withheld, "Cannot render withheld cases: " + ", ".join(withheld) +
+              ". Omit --compare to check their decisions.")
+        path = ROOT / "comparison_inputs.json"
+        check(sha(path) == COMPARISON_HASH, "The comparison registry changed")
+        compare_data = json.loads(path.read_text(encoding="utf8"))
+        check(data["files"].keys().isdisjoint(compare_data["files"]), "Conflicting inputs")
+        data["files"].update(compare_data["files"])
+        for u in ids:
+            extras[u] = [n for n in compare_data["cases"][u]["extra"] if args.vc_appimage or "/ct/" in n]
+            files.update(extras[u])
+        print("Matched display with", "VC3D b9f18a7 (supply the Linux AppImage)" if args.vc_appimage
+              else "bending (VC3D numbers from the study only)")
     size = sum(data["files"][f][1] for f in files)
     patches = {t["chart"]: data["atlas"][t["chart"]] for t in entries.values() if t["chart"] in data["atlas"]}
     print(f"{len(ids)} gaps, {len(files)} registered files, {size / 1e6:.1f} MB before cache hits.", flush=True)
@@ -143,6 +176,12 @@ def main():
     cache = args.cache.resolve()
     if patches:
         check(args.atlas_dir is not None, "ATLAS cases need --atlas-dir. See REPLAY.md")
+    if args.compare:
+        check(not args.compare.exists() and not args.compare.is_symlink(), "Use a new HTML output name")
+        check(args.compare.parent.is_dir(), "Create the output directory first")
+        check(not args.compare.resolve().is_relative_to(cache), "Save the comparison outside the data cache")
+        if args.vc_appimage:
+            check(args.vc_appimage.is_file(), "Supply the local VC3D b9f18a7 AppImage. See REPLAY.md")
     cache.mkdir(parents=True, exist_ok=True)
 
     def acquire(name):
@@ -151,10 +190,14 @@ def main():
 
     with tempfile.TemporaryDirectory(dir=cache) as space:
         tmp = Path(space)
+        report = None
+        if args.compare:
+            from compare import Report
+            report = Report(args.vc_appimage, tmp, compare_data["cases"], cache, extras)
         atlas = charts(patches, args.atlas_dir, tmp) if patches else {}
         for u, t in entries.items():
             with ThreadPoolExecutor(6) as pool:
-                list(pool.map(acquire, t["files"]))
+                list(pool.map(acquire, t["files"] + extras[u]))
             # Only expose registered inputs for this case, even if the cache contains more tiles.
             with tempfile.TemporaryDirectory(dir=tmp) as folder:
                 sub = Path(folder)
@@ -164,12 +207,16 @@ def main():
                     f.parent.mkdir(parents=True, exist_ok=True)
                     os.link(cache / name, f)
                 chart = atlas.get(t["chart"], sub / "charts" / (t["chart"] + ".tifxyz"))
-                print(check_case(u, t, expected[u], chart, sub / "fields" / t["scan"], sub), flush=True)
-    print(f"Matched {len(ids)} decisions and prediction digests. No repair exports. VC3D was not rerun.")
+                print(check_case(u, t, expected[u], chart, sub / "fields" / t["scan"], sub, report), flush=True)
+        if report:
+            report.save(args.compare, ids)
+            print(f"Created local comparison {args.compare} with {8*len(ids)} images.")
+    status = "VC3D inputs and outputs matched." if args.vc_appimage else "VC3D was not rerun."
+    print(f"Matched {len(ids)} decisions and prediction digests. No repair exports. {status}")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, OSError, KeyError) as exc:
+    except (ValueError, OSError, KeyError, subprocess.CalledProcessError) as exc:
         sys.exit(f"Replay stopped: {exc}")

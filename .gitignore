@@ -41,3 +41,8 @@
 !/METHOD.md
 !/CITATION.cff
 !/dependencies.lock
+!/compare.py
+!/comparison_inputs.json
+!/point-comparison.svg
+!/reviewer-brief.pdf
+!/test_compare.py
